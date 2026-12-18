@@ -5,11 +5,20 @@ Quadratic POD reduced-order model for 2D incompressible flow past a cylinder, wi
 ## Files
 - `run_cylinder_rom.py` — main script (loads velocity snapshots, computes POD, fits the constrained quadratic ROM, runs held-out validation, Sobol sensitivity, and DMD/stability checks).
 - `postprocess.py` — plotting and CSV/JSON export helpers called at the end of `run_cylinder_rom.py`.
+- `Notes and Summary/` — technical overview and derivation notes.
+
+## Requirements
+- Python 3.9+
+- `numpy`, `scipy`, `matplotlib`
+
+## Dataset
+Download `cylinder_re100_dataset.npz` from Google Drive:
+- [Download cylinder_re100_dataset.npz](https://drive.google.com/file/d/1IR8FQliJmomApF_ZB5hQPforIWaQM30p/view?usp=sharing)
+
+Place the downloaded file inside `cylinder_dataset/` (or pass its path directly as a command-line argument).
 
 ## Usage
-Put `cylinder_re100_dataset.npz` in `cylinder_dataset/` (or pass its path directly):
-
 ```bash
 python run_cylinder_rom.py
-# or
+# or specify the dataset path directly:
 python run_cylinder_rom.py path/to/cylinder_re100_dataset.npz
